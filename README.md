@@ -1,5 +1,7 @@
 # NSL-KDD Intrusion Detection
 
+[![CI](https://github.com/AliTajikPrjacc/NSL-KDD-intrusion-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/AliTajikPrjacc/NSL-KDD-intrusion-detection/actions/workflows/ci.yml)
+
 Machine-learning intrusion detection on the NSL-KDD benchmark: classify network connections as **normal or malicious** from protocol, service, flag, byte-count and connection-statistic features.
 
 ## What this project does
