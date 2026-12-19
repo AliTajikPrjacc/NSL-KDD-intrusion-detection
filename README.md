@@ -1,74 +1,43 @@
-Evaluating Machine Learning Models for Intrusion Detection Using the NSL-KDD Dataset
-====================================================================================
+# NSL-KDD Intrusion Detection
 
-This project focuses on building and evaluating machine learning models for intrusion detection using the NSL-KDD dataset. The goal is to classify network connections as normal or malicious based on features such as protocol type, service, flags, byte counts, and connection statistics.
+Machine-learning intrusion detection on the NSL-KDD benchmark: classify network connections as **normal or malicious** from protocol, service, flag, byte-count and connection-statistic features.
 
-The project includes full data preprocessing, feature engineering, class balancing, training, and evaluation of multiple machine learning models for anomaly detection in cybersecurity environments.
+## What this project does
+- Custom ARFF → CSV loader for `KDDTrain+.arff` / `KDDTest+.arff` with official NSL-KDD feature names
+- One-hot encoding of categorical features, numerical scaling, and train/test column alignment
+- Class-imbalance handling with **SMOTE**
+- Model comparison with precision, recall, F1-score, confusion matrices and feature-importance plots
 
-Project Objectives
-------------------
-- Load and preprocess the NSL-KDD dataset  
-- Encode categorical features and handle class imbalance with SMOTE  
-- Train and evaluate multiple machine learning models  
-- Compare performance metrics to identify the best classifier  
-- Support early intrusion detection in connected and embedded systems
+## Tech stack
+Python · pandas · NumPy · scikit-learn · imbalanced-learn · matplotlib · Jupyter
 
-Dataset
--------
-NSL-KDD (KDDTrain+.arff / KDDTest+.arff)  
-Source: Kaggle
+## Models compared
+Logistic Regression · Decision Tree · Random Forest · Support Vector Machine — evaluated with 5-fold cross-validation.
 
-Key Steps
----------
-1. Import ARFF files and convert them to CSV  
-2. Clean and inspect data  
-3. Assign official NSL-KDD feature names  
-4. One-hot encode categorical variables  
-5. Apply SMOTE to rebalance classes  
-6. Scale numerical features  
-7. Train/test evaluation using multiple models  
-8. Generate metrics and confusion matrices  
+## Results
+Each model is evaluated on precision, recall, F1-score and confusion matrix in the notebook. No single headline metric is quoted here yet; a verified results table from a clean re-run is planned rather than quoting numbers that cannot be reproduced from this repo.
 
-Models Implemented
-------------------
-- Logistic Regression  
-- Decision Tree  
-- Random Forest  
-- Support Vector Machine (SVM)  
-- 5-fold Cross-Validation
+## Project structure
+```
+NSL-KDD-intrusion-detection/
+├── KDD_notebook.ipynb   # preprocessing, training and evaluation
+├── data/                # NSL-KDD ARFF files
+└── requirements.txt
+```
 
-Features of the Code
---------------------
-- Custom ARFF-to-CSV loader  
-- Visualizations of class distribution  
-- Feature importance plots  
-- Consistent preprocessing pipeline  
-- Train/test column alignment  
-- F1-score based evaluation  
+## How to run
+```bash
+git clone https://github.com/AliTajikPrjacc/NSL-KDD-intrusion-detection.git
+cd NSL-KDD-intrusion-detection
+pip install -r requirements.txt
+jupyter notebook KDD_notebook.ipynb
+```
+Then run the notebook cells in order: load → encode → SMOTE → scale → train → evaluate.
 
-Results
--------
-Each model is evaluated on: precision, recall, F1-score, and confusion matrix.  
-Models show different strengths depending on feature complexity and balance handling.
+## Dataset
+NSL-KDD (`KDDTrain+.arff` / `KDDTest+.arff`), a cleaned successor to the KDD Cup 1999 intrusion-detection dataset.
 
-Requirements
-------------
-- Python 3  
-- pandas  
-- numpy  
-- matplotlib  
-- scikit-learn  
-- imbalanced-learn  
-- google.colab (optional)
+---
 
-How to Run
-----------
-1. Upload NSL-KDD ARFF files to your notebook or environment  
-2. Run preprocessing steps  
-3. Train models  
-4. View metrics and plots  
-
-Purpose
--------
-This project contributes to cybersecurity by improving automated intrusion detection and anomaly detection in network traffic, especially for embedded and connected system environments.
-"# NSL-KDD-intrusion-detection" 
+**Author:** Ali Usman Tajik — software engineer (full-stack, AI/ML, DevSecOps), Mardan, Pakistan.  
+**Contact:** aliktajik@gmail.com · [LinkedIn](https://www.linkedin.com/in/ali-tajik-b6a3ba3aa) · [GitHub](https://github.com/AliTajikPrjacc)
